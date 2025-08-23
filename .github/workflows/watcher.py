@@ -2,7 +2,7 @@ import os, json, requests, pathlib
 
 BEARER   = os.getenv("X_BEARER")
 USERNAME = os.getenv("TARGET_USERNAME")
-TARGET   = int(os.getenv("TARGET_COUNT", "23333"))
+TARGET   = int(os.getenv("TARGET_COUNT", "1"))
 WINDOW   = int(os.getenv("NEAR_WINDOW", "2"))
 
 STATE_DIR  = pathlib.Path(".state"); STATE_DIR.mkdir(exist_ok=True)
