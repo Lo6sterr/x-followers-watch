@@ -23,6 +23,6 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           # 🎯 固定の監視条件（あなたの指定）
           TARGET_USERNAME: SSSURFFF
-          TARGET_COUNT: "23333"
+          TARGET_COUNT: "1"
           NEAR_WINDOW: "2"
         run: python watcher.py
