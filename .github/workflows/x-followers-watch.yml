@@ -1,0 +1,28 @@
+name: X Followers Watch (Free Tier)
+
+on:
+  schedule:
+    - cron: "0 23 * * *"   # 日本時間08:00
+    - cron: "0 7 * * *"    # 日本時間16:00
+    - cron: "0 14 * * *"   # 日本時間23:00
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Run watcher
+        env:
+          # 🔐 GitHub Secrets から受け取る
+          X_BEARER: ${{ secrets.X_BEARER }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          # 🎯 固定の監視条件（あなたの指定）
+          TARGET_USERNAME: SSSURFFF
+          TARGET_COUNT: "23333"
+          NEAR_WINDOW: "2"
+        run: python watcher.py
